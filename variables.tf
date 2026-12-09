@@ -11,6 +11,9 @@ Optional:
     - routing_policy_label
     - tags
     - tags_all
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
 EOT
 
   type = map(object({
@@ -23,6 +26,10 @@ EOT
     options = object({
       protocol = optional(string)
     })
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([

@@ -11,5 +11,13 @@ resource "aws_networkmanager_connect_attachment" "networkmanager_connect_attachm
   options {
     protocol = each.value.options.protocol
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+    }
+  }
 }
 
